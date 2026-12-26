@@ -3016,6 +3016,152 @@ main > section#about:not(.stats) {
   }
 }
 
+
+/* Hero emphasis: make the specialist positioning the primary opening focal point. */
+#home h1{
+ font-size:clamp(1.71rem,6.75cqi,2.71rem);
+ line-height:1.24;
+}
+#home .hero-copy .specialism{
+ position:relative;
+ font-size:clamp(1.12rem,1.8vw,1.35rem);
+ line-height:1.35;
+ color:#fff;
+ padding:clamp(12px,1.25vw,17px) clamp(14px,1.5vw,20px);
+ margin-block:16px 12px;
+ border:1px solid rgba(220,180,255,.78);
+ border-left:4px solid #f2c66d;
+ border-radius:12px;
+ background:linear-gradient(117deg,#43276f 0%,#2c1558 58%,#211141 100%);
+ box-shadow:0 0 0 1px rgba(199,125,255,.17),0 0 29px rgba(187,119,255,.34),0 9px 24px rgba(8,3,26,.28);
+}
+#home .specialism-lead{
+ color:#ffe1a0;
+ font-size:clamp(1.45rem,2.45vw,1.95rem);
+ font-weight:800;
+ line-height:1.17;
+ letter-spacing:.035em;
+ margin-bottom:7px;
+ text-shadow:0 0 15px rgba(242,198,109,.27);
+}
+#home .specialism-description{
+ color:#b4fff1;
+ font-size:clamp(1.32rem,2.15vw,1.65rem);
+ font-weight:700;
+ line-height:1.34;
+ text-shadow:0 0 15px rgba(77,232,214,.26);
+}
+#home .specialism-training{
+ color:inherit;
+ font:inherit;
+}
+@media(min-width:761px) and (max-width:1200px){
+ #home h1{font-size:clamp(1.50rem,7.50cqi,2.63rem)}
+ #home .hero-copy .specialism{font-size:clamp(1.08rem,1.8vw,1.25rem)}
+ #home .specialism-description{font-size:clamp(1.25rem,2.12vw,1.52rem)}
+}
+@media(max-width:760px){
+ #home h1{font-size:clamp(1.39rem,7.10vw,2.40rem);line-height:1.24}
+ #home .hero-copy .specialism{
+  font-size:clamp(1.06rem,4.65vw,1.23rem);
+  padding:12px 13px;
+  margin-block:13px 10px;
+ }
+ #home .specialism-description{
+  font-size:clamp(1.18rem,5.3vw,1.42rem);
+  line-height:1.36;
+ }
+ #home .specialism-lead{
+  font-size:clamp(1.35rem,5.6vw,1.65rem);
+  line-height:1.2;
+  margin-bottom:6px;
+ }
+}
+@media(min-width:550px) and (max-width:760px) and (orientation:landscape) and (max-height:500px){
+ #home h1{font-size:clamp(1.34rem,3.36vw,1.98rem)}
+ #home .hero-copy .specialism{font-size:1.06rem;padding:10px 12px}
+ #home .specialism-lead{font-size:1.35rem}
+ #home .specialism-description{font-size:1.19rem}
+}
+
+
+/* Keep the entire specialist statement on exactly three responsive lines. */
+#home .hero-copy .specialism{
+ width:100%;
+ max-width:min(100%,560px);
+ container-type:inline-size;
+ padding-block:clamp(15px,1.35vw,19px);
+}
+#home .specialism-lead,
+#home .specialism-description,
+#home .specialism-training{
+ display:block;
+ white-space:nowrap;
+ overflow-wrap:normal;
+}
+#home .specialism-description{
+ font-size:min(1.65rem,5.25cqi);
+ line-height:1.4;
+}
+#home .specialism-training{
+ font:inherit;
+}
+@media(max-width:760px){
+ #home .hero-copy .specialism{
+  max-width:100%;
+  padding:14px 10px;
+ }
+}
+@media(min-width:550px) and (max-width:760px) and (orientation:landscape) and (max-height:500px){
+ #home .hero-copy .specialism{padding:12px 10px}
+}
+
+/* Restore the previous softer sweep, with white specialist text. */
+#home .hero-copy .specialism{
+ overflow:hidden;
+ isolation:isolate;
+ box-shadow:
+  inset 0 1px 0 rgba(255,255,255,.15),
+  inset 0 -1px 0 rgba(242,198,109,.09),
+  0 0 0 1px rgba(199,125,255,.17),
+  0 0 25px rgba(187,119,255,.28),
+  0 9px 24px rgba(8,3,26,.28);
+}
+#home .hero-copy .specialism::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:0;
+ pointer-events:none;
+ border-radius:inherit;
+ background:linear-gradient(113deg,
+  transparent 39%,
+  rgba(237,211,255,.05) 45%,
+  rgba(255,250,226,.15) 49%,
+  rgba(255,255,255,.12) 50.5%,
+  rgba(145,255,234,.055) 55%,
+  transparent 61%);
+ background-size:300% 100%;
+ background-position:100% 50%;
+ background-repeat:no-repeat;
+ animation:specialism-luminous-sweep 4.4s .65s ease-in-out infinite;
+}
+#home .hero-copy .specialism > strong{
+ position:relative;
+ z-index:1;
+}
+#home .specialism-description{
+ color:#fff;
+ text-shadow:0 0 12px rgba(255,255,255,.20);
+}
+@keyframes specialism-luminous-sweep{
+ 0%{background-position:100% 50%}
+ 30%,100%{background-position:0% 50%}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .hero-copy .specialism::before{animation:none;display:none}
+}
+
 </style>
 </head>
 <body>
