@@ -2800,6 +2800,222 @@ main>section#contact:not(.stats){
  #home .hero-visual { align-self: end; }
 }
 
+
+/* A slightly shorter founder portrait card and a more compact transition
+   to Vision & Mission. Preserve the original desktop float and phone layout. */
+@media (min-width: 1025px) {
+  #about .about-layout > .profile > img {
+    aspect-ratio: 5 / 6.4;
+  }
+  #about .profile-text {
+    padding-block: 19px;
+  }
+  #about .about-layout > .profile {
+    margin-bottom: 8px;
+  }
+  #about .purpose {
+    margin-top: 26px;
+  }
+}
+
+
+/* Enlarge only the closing highlighted quote above Vision & Mission. */
+#about .about-copy .founder-quote {
+  margin-inline: clamp(12px, 2.3vw, 28px);
+  padding: 23px 24px;
+  font-size: clamp(1.14rem, 1.7vw, 1.4rem);
+  line-height: 1.55;
+}
+@media (max-width: 760px) {
+  #about .about-copy .founder-quote {
+    margin-inline: 8px;
+    padding: 18px 17px;
+    font-size: 1.13rem;
+    line-height: 1.58;
+  }
+}
+
+
+/* Align the two Founder Desk columns on wide screens.
+   Only the quote grows to fill the space below the existing biography. */
+@media (min-width: 1025px) {
+  #about .about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(360px, 34vw, 382px);
+    gap: clamp(28px, 4vw, 52px);
+    align-items: stretch;
+  }
+  #about .about-layout > .profile {
+    grid-column: 2;
+    grid-row: 1;
+    float: none;
+    width: 100%;
+    margin: 4px 0 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  #about .about-layout > .profile > img {
+    flex: 0 0 auto;
+  }
+  #about .profile-text {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  #about .about-layout > .about-copy {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  #about .about-copy .founder-quote {
+    display: flex;
+    flex: 1 0 auto;
+    align-items: center;
+    margin-inline: 0;
+    margin-bottom: 0;
+    padding: 27px 28px;
+    font-size: clamp(1.35rem, 1.85vw, 1.52rem);
+    line-height: 1.56;
+  }
+}
+
+
+/* A slightly more prominent founder quote and extra breathing room
+   before Vision & Mission, retaining the aligned desktop columns. */
+#about .about-copy .founder-quote {
+  font-size: clamp(1.24rem, 1.9vw, 1.54rem);
+}
+#about .purpose {
+  margin-top: 34px;
+}
+@media(min-width:1025px){
+  #about .about-copy .founder-quote {
+    font-size: clamp(1.5rem, 2.05vw, 1.7rem);
+  }
+  #about .purpose {
+    margin-top: 38px;
+  }
+}
+@media(max-width:760px){
+  #about .about-copy .founder-quote {
+    font-size: 1.2rem;
+  }
+  #about .purpose {
+    margin-top: 30px;
+  }
+}
+
+
+/* Extra separation between the Founder Desk and Vision & Mission. */
+#about .purpose { margin-top: 46px; }
+@media (min-width: 1025px) {
+  #about .purpose { margin-top: 54px; }
+}
+@media (max-width: 760px) {
+  #about .purpose { margin-top: 36px; }
+}
+
+
+/* Reduce only the space after Vision & Mission, before the awards section. */
+main > section#about:not(.stats) {
+  padding-bottom: clamp(30px, 4vw, 58px);
+}
+@media (max-width: 760px) {
+  main > section#about:not(.stats) { padding-bottom: 24px; }
+}
+
+
+/* Phone quote: four intentional lines, sized to the available inner width.
+   Inline text flow and font size remain unchanged on desktop. */
+@media(max-width:760px){
+  #about .about-copy .founder-quote {
+    margin-inline: 0;
+    padding: 17px 12px;
+    container-type: inline-size;
+  }
+  #about .founder-quote-text {
+    display: block;
+    font-size: clamp(.94rem, 4.5vw, 1.2rem);
+    line-height: 1.5;
+  }
+  #about .founder-quote-line {
+    display: block;
+    white-space: nowrap;
+  }
+  @supports(font-size:1cqi){
+    #about .founder-quote-text {
+      font-size: min(1.2rem, 5.9cqi);
+    }
+  }
+}
+
+
+/* Desktop: two balanced lines; mobile keeps its existing four lines. */
+#about .founder-quote-pair { display: contents; }
+@media (min-width:1025px) {
+  #about .about-copy .founder-quote {
+    padding-inline: 20px;
+    container-type: inline-size;
+  }
+  #about .founder-quote-text {
+    display: block;
+    width: 100%;
+    font-size: clamp(.98rem, 1.52vw, 1.42rem);
+    line-height: 1.56;
+  }
+  #about .founder-quote-pair {
+    display: block;
+    white-space: nowrap;
+  }
+  @supports(font-size:1cqi){
+    #about .founder-quote-text {
+      font-size: min(1.7rem, 3.35cqi);
+    }
+  }
+}
+
+
+/* Keep the original highlighted-box design; slightly enlarge its text. */
+@media(min-width:1025px){
+  #about .founder-quote-text {
+    font-size: clamp(1rem, 1.56vw, 1.46rem);
+  }
+  @supports(font-size:1cqi){
+    #about .founder-quote-text {
+      font-size: min(1.75rem, 3.45cqi);
+    }
+  }
+}
+@media(max-width:760px){
+  #about .founder-quote-text {
+    font-size: clamp(.96rem, 4.6vw, 1.23rem);
+  }
+  @supports(font-size:1cqi){
+    #about .founder-quote-text {
+      font-size: min(1.23rem, 6cqi);
+    }
+  }
+}
+
+
+/* A final modest increase while retaining the existing responsive line counts. */
+@media(min-width:1025px){
+  #about .founder-quote-text { font-size: clamp(1.02rem, 1.6vw, 1.49rem); }
+  @supports(font-size:1cqi){
+    #about .founder-quote-text { font-size: min(1.79rem, 3.52cqi); }
+  }
+}
+@media(max-width:760px){
+  #about .founder-quote-text { font-size: clamp(.98rem, 4.7vw, 1.25rem); }
+  @supports(font-size:1cqi){
+    #about .founder-quote-text { font-size: min(1.25rem, 6.12cqi); }
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2836,7 +3052,7 @@ main>section#contact:not(.stats){
 <p>My firsthand experience of the transformative power of <strong>Hypnotherapy</strong> and <strong>Neuro-Linguistic Programming (NLP)</strong> strengthened this conviction. I saw how these approaches can help people navigate emotional distress, manage stress, overcome unhealthy patterns, and rediscover clarity, confidence, and inner peace. What began as an interest grew into a deeper passion for the relationship between the mind, emotions, and human potential.</p>
 <p>Driven by this purpose, I pursued advanced techniques in Hypnotherapy and NLP, with a commitment to helping individuals and professionals recognise <strong>limiting beliefs</strong>, transform unhelpful patterns, and move towards meaningful personal growth. This vision led to the founding of <strong>Nagarjun MindAscend</strong>—an initiative built on the belief that meaningful transformation begins with understanding oneself.</p>
 <p>At Nagarjun MindAscend, every session is an invitation to reconnect with oneself, rediscover inner strengths, and move towards a more conscious and fulfilling life.</p>
-<blockquote class="founder-quote">Because when the mind transforms, possibilities expand, perspectives evolve, and life begins to take a new direction.</blockquote>
+<blockquote class="founder-quote"><span class="founder-quote-text"><span class="founder-quote-pair"><span class="founder-quote-line">Because when the mind</span> <span class="founder-quote-line">transforms, possibilities expand,</span></span> <span class="founder-quote-pair"><span class="founder-quote-line">perspectives evolve, and life</span> <span class="founder-quote-line">begins to take a new direction.</span></span></span></blockquote>
 </div></div>
 <div class="purpose reveal"><article><h3>Our Vision</h3><p>To create a world where individuals are empowered to discover their inner potential, achieve emotional well-being, and lead confident, balanced, and purposeful lives.</p></article><article><h3>Our Mission</h3><p>To facilitate meaningful personal transformation through specialised Subconscious Mind Training, Hypnotherapy, and NLP-based approaches—empowering individuals to overcome limiting patterns, strengthen self-belief, and create lasting positive change.</p></article></div>
 </div></section>
